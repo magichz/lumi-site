@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --lumi-gold: #FFB800;
+  --lumi-orange: #FF6B35;
+  --lumi-peach: #FF8E53;
+  --lumi-white: #FFFDF7;
+  --lumi-charcoal: #1A1A2E;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--lumi-white);
+  color: var(--lumi-charcoal);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-lumi-gradient;
+  }
+  
+  .btn-primary {
+    @apply px-8 py-4 bg-lumi-gradient text-white font-semibold rounded-full 
+           hover:shadow-lg hover:shadow-lumi-gold/30 transition-all duration-300 
+           hover:scale-105 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-4 border-2 border-lumi-gold text-lumi-charcoal font-semibold 
+           rounded-full hover:bg-lumi-gold/10 transition-all duration-300;
+  }
+  
+  .card {
+    @apply bg-white rounded-3xl p-8 shadow-xl shadow-lumi-charcoal/5 
+           border border-lumi-gold/10 hover:border-lumi-gold/30 
+           transition-all duration-300 hover:shadow-2xl hover:shadow-lumi-gold/10;
+  }
+  
+  .section-padding {
+    @apply py-24 md:py-32 px-6 md:px-12;
+  }
+  
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(var(--lumi-white), var(--lumi-white)) padding-box,
+                linear-gradient(135deg, var(--lumi-gold), var(--lumi-orange)) border-box;
+    border: 2px solid transparent;
+    border-radius: 1.5rem;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--lumi-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--lumi-gold), var(--lumi-orange));
+  border-radius: 4px;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(255, 184, 0, 0.3);
+  color: var(--lumi-charcoal);
+}
